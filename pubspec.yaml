@@ -1,37 +1,55 @@
-name: iOS Build Labstock
+name: labstock
+description: "A new Flutter project."
+publish_to: 'none'
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+version: 1.0.0+1
 
-jobs:
-  build-ios:
-    runs-on: macos-latest
+environment:
+  sdk: ">=3.4.0 <4.0.0"
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  sqflite: ^2.3.0
+  path: ^1.9.0
+  path_provider: ^2.1.2
+  mobile_scanner: ^3.5.5
+  provider: ^6.1.2
+  excel: ^4.0.6
+  share_plus: ^7.2.1
+  cupertino_icons: ^1.0.8
+  sqflite_live: ^1.0.1
+  intl: ^0.20.2
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.4
+  flutter_lints: ^6.0.0
 
-      - name: Flutter version
-        run: flutter --version
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/icon.png
+    - assets/icon/icon_foreground.png
 
-      - name: Install dependencies
-        run: flutter pub get
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_foreground_inset: 4
+  min_sdk_android: 21
+  remove_alpha_ios: true
 
-      - name: Analyze project
-        run: flutter analyze
-
-      - name: Run tests
-        run: flutter test
-        continue-on-error: true
-
-      - name: Build iOS without codesign
-        run: flutter build ios --release --no-codesign
+flutter_native_splash:
+  color: "#F7F6F2"
+  image: assets/icon/icon.png
+  android: true
+  ios: true
+  android_12:
+    color: "#F7F6F2"
+    image: assets/icon/icon.png
