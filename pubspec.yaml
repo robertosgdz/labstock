@@ -10,16 +10,15 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  google_fonts: ^6.2.1
   sqflite: ^2.3.0
   path: ^1.9.0
   path_provider: ^2.1.2
-  mobile_scanner: ^3.5.5
+  mobile_scanner: ^7.5.1
   provider: ^6.1.2
   excel: ^4.0.6
-  share_plus: ^7.2.1
+  share_plus: ^13.3.1
   cupertino_icons: ^1.0.8
-  sqflite_live: ^1.0.1
+  sqflite_live: ^1.2.1
   intl: ^0.20.2
 
 dev_dependencies:

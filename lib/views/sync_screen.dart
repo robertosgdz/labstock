@@ -77,10 +77,10 @@ class _SyncScreenState extends State<SyncScreen> {
       await file.writeAsBytes(fileBytes!);
 
       // 6. Lanzamos el menú de compartir
-      await Share.shareXFiles(
-        [XFile(filePath)],
+      await SharePlus.instance.share(ShareParams(
+        files: [XFile(filePath)],
         text: 'Aquí tienes el inventario actualizado a $dateStr',
-      );
+      ));
 
       // Comprobamos if (!mounted) justo antes de modificar cosas que afecten a la pantalla
       if (!mounted) return;

@@ -61,7 +61,7 @@ class SummaryCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    '$alertsCount alertas',
+                    alertsCount == 1 ? '1 alerta' : '$alertsCount alertas',
                     style: TextStyle(color: Colors.red.shade900, fontSize: 10, fontWeight: FontWeight.bold),
                   ),
                 )

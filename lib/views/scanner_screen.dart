@@ -105,14 +105,16 @@ class _ScannerScreenState extends State<ScannerScreen> {
         actions: [
           // Botón para encender/apagar la linterna del móvil
           IconButton(
-            icon: ValueListenableBuilder<TorchState>(
-              valueListenable: _cameraController.torchState,
+            icon: ValueListenableBuilder<MobileScannerState>(
+              valueListenable: _cameraController,
               builder: (context, state, child) {
-                switch (state) {
-                  case TorchState.off:
-                    return const Icon(Icons.flashlight_off, color: Colors.grey);
+                switch (state.torchState) {
                   case TorchState.on:
                     return const Icon(Icons.flashlight_on, color: Colors.yellow);
+                  case TorchState.off:
+                  case TorchState.auto:
+                  case TorchState.unavailable:
+                    return const Icon(Icons.flashlight_off, color: Colors.grey);
                 }
               },
             ),

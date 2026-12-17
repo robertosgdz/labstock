@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import '../models/item_model.dart';
@@ -21,12 +22,20 @@ class DatabaseHelper {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    return (await openDatabase(
+    final db = await openDatabase(
       path,
       version: 2,
       onCreate: _createDB,
       onUpgrade: _onUpgrade,
-    ))..live(port: 8080);
+    );
+
+    // Inspector web de la base de datos (puerto 8080), solo mientras se
+    // desarrolla: en la versión instalada dejaría el inventario a la vista
+    // de cualquiera en la misma red wifi.
+    if (kDebugMode) {
+      await db.live(port: 8080);
+    }
+    return db;
   }
 
   // 3. Crear la estructura de la tabla
