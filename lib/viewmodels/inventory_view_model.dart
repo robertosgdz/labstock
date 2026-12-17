@@ -38,12 +38,7 @@ class InventoryViewModel extends ChangeNotifier {
     if (nuevoStock < 0) nuevoStock = 0;
 
     // Calculamos el nuevo estado basado en el stock y el stock mínimo
-    String nuevoEstado = "OK";
-    if (nuevoStock == 0) {
-      nuevoEstado = "SIN STOCK";
-    } else if (nuevoStock < item.stockMinimo) {
-      nuevoEstado = "BAJO MINIMO";
-    }
+    final nuevoEstado = ItemModel.calcularEstado(nuevoStock, item.stockMinimo);
 
     // Usamos el copyWith del Modelo para crear la versión actualizada
     final updatedItem = item.copyWith(
@@ -108,12 +103,12 @@ class InventoryViewModel extends ChangeNotifier {
   // Cuenta cuántos artículos de una categoría tienen problemas de stock
   int countAlertsByCategory(String categoria) {
     return _items
-        .where((item) => item.categoria == categoria && item.estado != 'OK')
+        .where((item) => item.categoria == categoria && item.estado != ItemModel.estadoOk)
         .length;
   }
 
   // Obtiene una lista de TODOS los artículos de cualquier categoría que tengan problemas de stock
   List<ItemModel> get getAlertItems {
-    return _items.where((item) => item.estado != 'OK').toList();
+    return _items.where((item) => item.estado != ItemModel.estadoOk).toList();
   }
 }

@@ -65,12 +65,7 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
       int stockActual = int.tryParse(_stockActualController.text) ?? 0;
       int stockMinimo = int.tryParse(_stockMinimoController.text) ?? 0;
 
-      String estadoCalculado = 'OK';
-      if (stockActual == 0) {
-        estadoCalculado = 'SIN STOCK';
-      } else if (stockActual < stockMinimo) {
-        estadoCalculado = 'BAJO MINIMO';
-      }
+      final estadoCalculado = ItemModel.calcularEstado(stockActual, stockMinimo);
 
       final nuevoItem = ItemModel(
         id: widget.item?.id,
@@ -220,15 +215,7 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
                 hint: '12-34-567',
                 controller: _pedidoAnteriorController,
                 prefixIcon: Icons.receipt_long_outlined,
-                validator: (value) {
-                  final text = value?.trim() ?? '';
-                  if (text.isEmpty) return null;
-                  final regex = RegExp(r'^\d{2}-\d{2}-\d{3}$');
-                  if (!regex.hasMatch(text)) {
-                    return 'Formato válido: 12-34-567';
-                  }
-                  return null;
-                },
+                validator: ItemModel.validarPedidoAnterior,
               ),
 
               const SizedBox(height: 24),

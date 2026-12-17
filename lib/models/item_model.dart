@@ -1,4 +1,26 @@
 class ItemModel {
+  static const String estadoOk = 'OK';
+  static const String estadoBajoMinimo = 'BAJO MINIMO';
+  static const String estadoSinStock = 'SIN STOCK';
+
+  /// Estado del artículo según su stock: sin stock, por debajo del mínimo u OK.
+  static String calcularEstado(int stockActual, int stockMinimo) {
+    if (stockActual <= 0) return estadoSinStock;
+    if (stockActual < stockMinimo) return estadoBajoMinimo;
+    return estadoOk;
+  }
+
+  /// Valida el número del pedido anterior (opcional, formato 12-34-567).
+  /// Devuelve el mensaje de error o null si es válido.
+  static String? validarPedidoAnterior(String? valor) {
+    final texto = valor?.trim() ?? '';
+    if (texto.isEmpty) return null;
+    if (!RegExp(r'^\d{2}-\d{2}-\d{3}$').hasMatch(texto)) {
+      return 'Formato válido: 12-34-567';
+    }
+    return null;
+  }
+
   final int? id; // ID único para SQLite
   final String articulo;
   final String referencia;

@@ -5,8 +5,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:intl/intl.dart';
 
-// Le ponemos el apodo "ex" al paquete excel para evitar conflictos con Flutter
-import 'package:excel/excel.dart' as ex;
+import '../services/exportador_excel.dart';
 
 import '../viewmodels/inventory_view_model.dart';
 import '../viewmodels/sync_view_model.dart'; // <-- IMPORTAMOS EL NUEVO VIEWMODEL
@@ -32,49 +31,17 @@ class _SyncScreenState extends State<SyncScreen> {
       final viewModel = Provider.of<InventoryViewModel>(context, listen: false);
       final List<ItemModel> items = viewModel.items;
 
-      // 2. Creamos el archivo Excel usando el apodo "ex"
-      var excel = ex.Excel.createExcel();
-      
-      excel.rename('Sheet1', 'Stock');
-      ex.Sheet sheetObject = excel['Stock'];
-
-      // 3. Escribimos las cabeceras (SIN const)
-      sheetObject.appendRow([
-        ex.TextCellValue('ARTICULO'),
-        ex.TextCellValue('REFERENCIA'),
-        ex.TextCellValue('CODIGO BARRAS'),
-        ex.TextCellValue('PROVEEDOR'),
-        ex.TextCellValue('FECHA'),
-        ex.TextCellValue('STOCK ACTUAL'),
-        ex.TextCellValue('STOCK MINIMO'),
-        ex.TextCellValue('ESTADO'),
-        ex.TextCellValue('CATEGORIA')
-      ]);
-
-      // 4. Rellenamos las filas (SIN const)
-      for (var item in items) {
-        sheetObject.appendRow([
-          ex.TextCellValue(item.articulo),
-          ex.TextCellValue(item.referencia),
-          ex.TextCellValue(item.codigoBarras),
-          ex.TextCellValue(item.proveedor),
-          ex.TextCellValue(item.fecha),
-          ex.IntCellValue(item.stockActual),
-          ex.IntCellValue(item.stockMinimo),
-          ex.TextCellValue(item.estado),
-          ex.TextCellValue(item.categoria),
-        ]);
-      }
+      // 2. Generamos el Excel
+      final fileBytes = ExportadorExcel.generar(items);
 
       // 5. Guardamos en el teléfono
-      var fileBytes = excel.save();
       var directory = await getApplicationDocumentsDirectory();
       
       String dateStr = DateFormat('dd-MM-yyyy_HH-mm').format(DateTime.now());
       String filePath = '${directory.path}/Control_Stock_$dateStr.xlsx';
       
       File file = File(filePath);
-      await file.writeAsBytes(fileBytes!);
+      await file.writeAsBytes(fileBytes);
 
       // 6. Lanzamos el menú de compartir
       await SharePlus.instance.share(ShareParams(

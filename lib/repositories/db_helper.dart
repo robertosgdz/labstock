@@ -22,12 +22,7 @@ class DatabaseHelper {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    final db = await openDatabase(
-      path,
-      version: 2,
-      onCreate: _createDB,
-      onUpgrade: _onUpgrade,
-    );
+    final db = await _abrir(path);
 
     // Inspector web de la base de datos (puerto 8080), solo mientras se
     // desarrolla: en la versión instalada dejaría el inventario a la vista
@@ -36,6 +31,23 @@ class DatabaseHelper {
       await db.live(port: 8080);
     }
     return db;
+  }
+
+  Future<Database> _abrir(String path) {
+    return openDatabase(
+      path,
+      version: 2,
+      onCreate: _createDB,
+      onUpgrade: _onUpgrade,
+    );
+  }
+
+  /// Solo para los tests: usa la base de datos de [path] (por ejemplo,
+  /// inMemoryDatabasePath) en lugar de la del teléfono.
+  @visibleForTesting
+  Future<void> abrirParaTests(String path) async {
+    await _database?.close();
+    _database = await _abrir(path);
   }
 
   // 3. Crear la estructura de la tabla
